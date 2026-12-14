@@ -4,6 +4,8 @@ An agent that answers a hiring question with live market evidence. You give it a
 
 Built with LangGraph and LangChain. Model provider: Google Gemini. Job data: the Adzuna jobs API.
 
+Design write-up: [WRITEUP.md](WRITEUP.md).
+
 ## What it does
 
 1. **Intake.** Reads the role, location, seniority, work mode and currency.

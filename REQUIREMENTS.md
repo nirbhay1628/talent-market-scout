@@ -11,7 +11,7 @@ Do not commit the assessment PDF.
 | Code core (graph, state, tools, brief) | Built. 10 logic checks pass. |
 | Live run against Adzuna + Gemini | **Working.** Two runs done and saved in `samples/`. |
 | Web UI, deploy, parallel batches, memory | Not started. |
-| README, write-up, video | README done. Write-up and video not started. |
+| README, write-up, video | README and write-up done. Video not started. |
 | Git commits / public repo | **Done.** 9 commits, public repo, pushed. |
 
 ## 0. Project shape
@@ -47,7 +47,7 @@ Do not commit the assessment PDF.
 - [x] Recommendations: title, salary band, top skills
 - [x] Exactly one outlook, with a one-line reason
 - [x] Run notes: questions, answers, postings, assumptions
-- [ ] Confidence thresholds justified in the write-up (thresholds are in `PLAN.md`; write-up not written)
+- [x] Confidence thresholds justified in the write-up (`WRITEUP.md`)
 
 ## 4. Edge cases
 - [~] More than 200 postings (trim to newest 200, code is written, not hit on live data)
@@ -88,7 +88,7 @@ Do not commit the assessment PDF.
 - [x] No secrets in the repo (`.env` is gitignored)
 - [x] `samples/clear_run/` -> brief.json, brief.md (Data Analyst, Bangalore)
 - [x] `samples/ambiguous_run/` -> brief.json, brief.md (questions and answers are in the run notes of the brief)
-- [ ] One-page write-up
+- [x] One-page write-up: `WRITEUP.md`
 - [ ] Demo walkthrough video, 2–3 min
 - [ ] Submission: repo link + write-up link + walkthrough link
 
@@ -121,11 +121,9 @@ Do not commit the assessment PDF.
 - [x] Gemini 429 bursts. Now retries with backoff, and `gemini-3.5-flash-lite` is the default.
 
 ## 11. Next actions
-1. One-page write-up.
-2. Demo video, 2–3 min, unlisted link.
-3. Streamlit UI that handles the pause.
-4. Test the broaden path and a niche role on live data.
-5. Note in the README: Adzuna cuts descriptions at 500 characters, so skill counts are low.
+1. Demo video, 2–3 min, unlisted link.
+2. Streamlit UI that handles the pause.
+3. Test the broaden path and a niche role on live data.
 
 ## 12. Score targets
 | Area | Weight |
