@@ -10,24 +10,25 @@
   "search_plan": {
     "title_variants": [
       "Data Analyst",
-      "Business Analyst",
+      "Business Data Analyst",
+      "Junior Data Analyst",
       "Data Analytics Specialist"
     ],
     "location": "Bangalore",
     "country": "in",
     "days_back": 30,
     "target_postings": 40,
-    "rationale": "These common variants cover standard data analyst roles in Bangalore over a standard thirty-day window."
+    "rationale": "These standard titles reflect common job market postings for a general Data Analyst role in Bangalore over a standard 30-day window."
   },
-  "generated_at": "2026-12-13T22:24:20.907477Z",
-  "summary": "We analyzed 108 job postings for Data Analyst roles in Bangalore to evaluate the current hiring landscape. Pay data is currently too thin to provide a reliable median. Overall, the market is competitive with diverse employer demand.",
+  "generated_at": "2026-12-14T18:03:02.794510Z",
+  "summary": "We analysed 67 postings for Data Analyst roles in Bangalore. Pay is disclosed in only 2 postings, making the pay sample too thin to quote a reliable median. The median posting age is 4.0 days.",
   "demand": {
-    "postings_analysed": 108,
-    "median_age_days": 8.0,
+    "postings_analysed": 67,
+    "median_age_days": 4.0,
     "top_employers": [
       {
         "employer": "Natwest Group",
-        "count": 6
+        "count": 7
       },
       {
         "employer": "Amazon",
@@ -42,19 +43,19 @@
         "count": 2
       },
       {
-        "employer": "Brillio",
-        "count": 2
-      },
-      {
         "employer": "Cisco",
         "count": 2
       },
       {
-        "employer": "Eurofins GSC IT DC",
+        "employer": "Danaher Corporation",
         "count": 2
       },
       {
-        "employer": "Euromonitor",
+        "employer": "MiQ",
+        "count": 2
+      },
+      {
+        "employer": "Novo Nordisk",
         "count": 2
       }
     ]
@@ -62,133 +63,135 @@
   "pay": {
     "currency": "INR",
     "period": "year",
-    "median": 1550000.0,
-    "p25": 1487500.0,
-    "p75": 1687500.0,
-    "disclosure_share": 0.037,
-    "disclosed_count": 4,
-    "dropped_count": 104
+    "median": 1700000.0,
+    "p25": 1575000.0,
+    "p75": 1825000.0,
+    "disclosure_share": 0.03,
+    "disclosed_count": 2,
+    "dropped_count": 65
   },
   "top_skills": [
     {
-      "skill": "Data Analytics",
-      "count": 19,
-      "share": 0.176
+      "skill": "ETL",
+      "count": 11,
+      "share": 0.164
     },
     {
-      "skill": "ETL",
-      "count": 15,
-      "share": 0.139
+      "skill": "Data Analytics",
+      "count": 8,
+      "share": 0.119
     },
     {
       "skill": "Data Modelling",
-      "count": 11,
-      "share": 0.102
-    },
-    {
-      "skill": "SQL",
-      "count": 9,
-      "share": 0.083
-    },
-    {
-      "skill": "Business Analyst",
-      "count": 7,
-      "share": 0.065
-    },
-    {
-      "skill": "Data Analyst",
-      "count": 7,
-      "share": 0.065
-    },
-    {
-      "skill": "Reporting",
-      "count": 7,
-      "share": 0.065
-    },
-    {
-      "skill": "Business Intelligence",
-      "count": 6,
-      "share": 0.056
-    },
-    {
-      "skill": "Data Engineer",
-      "count": 6,
-      "share": 0.056
-    },
-    {
-      "skill": "Spark",
-      "count": 6,
-      "share": 0.056
+      "count": 8,
+      "share": 0.119
     },
     {
       "skill": "Python",
-      "count": 4,
-      "share": 0.037
+      "count": 5,
+      "share": 0.075
     },
     {
-      "skill": "Senior Data Engineer",
+      "skill": "SQL",
+      "count": 5,
+      "share": 0.075
+    },
+    {
+      "skill": "Spark",
+      "count": 5,
+      "share": 0.075
+    },
+    {
+      "skill": "streaming data ingestions",
       "count": 4,
-      "share": 0.037
+      "share": 0.06
+    },
+    {
+      "skill": "AWS",
+      "count": 3,
+      "share": 0.045
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 3,
+      "share": 0.045
+    },
+    {
+      "skill": "Reporting",
+      "count": 3,
+      "share": 0.045
+    },
+    {
+      "skill": "Databricks",
+      "count": 2,
+      "share": 0.03
+    },
+    {
+      "skill": "LLM",
+      "count": 2,
+      "share": 0.03
     }
   ],
   "insights": [
     {
-      "text": "Data Analytics is the most demanded skill, appearing in 19 postings.",
-      "confidence": "Medium",
-      "evidence_count": 19,
-      "caveat": "Based on a subset of the total analyzed postings."
+      "text": "Out of 67 total postings analysed, 26 postings were dropped because their title did not match the role.",
+      "confidence": "High",
+      "evidence_count": 26,
+      "caveat": null
     },
     {
-      "text": "ETL is a prominent technical requirement, found in 15 postings.",
-      "confidence": "Medium",
-      "evidence_count": 15,
-      "caveat": "Sample size falls between 10 and 24 postings."
-    },
-    {
-      "text": "Data Modelling appears as a key requirement in 11 postings.",
+      "text": "ETL is the most frequently requested skill, appearing in 11 postings.",
       "confidence": "Medium",
       "evidence_count": 11,
-      "caveat": "Limited evidence count restricts this to medium confidence."
+      "caveat": "Based on a subset of the total market postings."
     },
     {
-      "text": "SQL is specifically requested in 9 postings.",
+      "text": "Natwest Group is the top employer with 7 postings.",
       "confidence": "Low",
-      "evidence_count": 9,
-      "caveat": "Fewer than 10 postings support this finding, making it directional only."
+      "evidence_count": 7,
+      "caveat": "Employer counts are limited to the fetched sample."
     },
     {
-      "text": "Natwest Group is the top hiring employer with 6 active postings.",
+      "text": "Amazon represents 4 postings in the market.",
       "confidence": "Low",
-      "evidence_count": 6,
-      "caveat": "Employer-specific counts are low and may not represent broader hiring trends."
+      "evidence_count": 4,
+      "caveat": "Sample size is small."
+    },
+    {
+      "text": "Pay is disclosed in only 2 of 67 postings, which is too thin to quote a reliable median.",
+      "confidence": "Low",
+      "evidence_count": 2,
+      "caveat": "Extremely low disclosure rate."
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "salary_band": "Not enough disclosed pay (4 postings)",
+    "salary_band": "Not enough disclosed pay (2 postings)",
     "top_skills": [
-      "Data Analytics",
       "ETL",
+      "Data Analytics",
       "Data Modelling",
+      "Python",
       "SQL",
-      "Business Analyst",
-      "Data Analyst",
-      "Reporting"
+      "Spark",
+      "streaming data ingestions"
     ]
   },
   "outlook": {
-    "outlook": "Competitive",
-    "reason": "With 108 postings analyzed and sparse salary disclosure across only 4 postings, the market remains competitive and challenging to benchmark."
+    "outlook": "Hard to fill",
+    "reason": "With only 2 out of 67 postings disclosing pay and 26 postings dropped for title mismatches, hiring visibility is low."
   },
   "run_notes": {
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 150,
-    "postings_analysed": 108,
-    "duplicates_removed": 6,
+    "plan_approved": true,
+    "plan_edits": [],
+    "postings_fetched": 100,
+    "postings_analysed": 67,
+    "duplicates_removed": 7,
     "broaden_attempts": 0,
     "assumptions": [
-      "36 postings were dropped because their title did not match the role."
+      "26 postings were dropped because their title did not match the role."
     ],
     "warnings": []
   }

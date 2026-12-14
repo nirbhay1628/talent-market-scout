@@ -143,7 +143,7 @@ Postings go to the model in batches. Each batch returns a skill list per posting
 ## Known limitations
 
 - **Adzuna cuts descriptions at about 500 characters.** Skill counts are lower than they would be with full text, and pay written in the middle of an ad is often missing.
-- **Pay data is sparse, and uneven by country.** In the Bangalore sample, 4 of 108 postings disclosed pay. The brief says so rather than guessing.
+- **Pay data is sparse, and uneven by country.** In the Bangalore sample, 2 of 67 postings disclosed pay. The brief says so rather than guessing.
 - **Adzuna coverage differs by country and role.** A thin result can mean a thin market, or a thin data source.
 - **The relevant-posting filter is a title word overlap.** It removes off-topic ads, but it can also drop a real posting whose title uses a different word.
 - **"Enough postings" is a heuristic, not a market fact.**
@@ -156,8 +156,8 @@ Postings go to the model in batches. Each batch returns a skill list per posting
 
 Two runs, saved with their briefs:
 
-- `samples/clear_run/` — Data Analyst, Bangalore, INR. No pause. 108 relevant postings. 4 disclose pay, so no salary band. Outlook: Competitive.
-- `samples/ambiguous_run/` — Engineer, Texas. Paused with 3 questions. Answers: software engineer, Austin, mid-level. 74 relevant postings. Median $159k, middle 50% $132k–$197k.
+- `samples/clear_run/` — Data Analyst, Bangalore, INR. No questions; the plan was approved at the second pause. 67 relevant postings. 2 disclose pay, so no salary band. Outlook: Hard to fill.
+- `samples/ambiguous_run/` — Engineer, Texas. Paused with 3 questions. Answers: software engineer, Austin, mid-level. The plan was approved at the second pause. 72 relevant postings. Median $161k, middle 50% $126k–$196k. Outlook: Competitive.
 
 ## Project layout
 

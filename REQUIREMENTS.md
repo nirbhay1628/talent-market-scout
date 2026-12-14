@@ -54,7 +54,7 @@ Do not commit the assessment PDF.
 - [~] Niche role or small location (retry path written, not tested on live data)
 - [x] Vague request (asks questions)
 - [x] Vague answer (kept as an assumption, no crash)
-- [x] Missing salary data (Bangalore run: 4 of 108 postings disclose pay, brief says "not enough disclosed pay")
+- [x] Missing salary data (Bangalore run: 2 of 67 postings disclose pay, brief says "not enough disclosed pay")
 - [x] Hourly vs annual salary (hourly × 2080)
 - [x] Rate limit, timeout, 5xx (retry with backoff)
 - [x] Bad credentials (clear error, no crash)
@@ -101,16 +101,16 @@ Do not commit the assessment PDF.
 ## 10. Live run results
 
 ### Clear run — Data Analyst, Bangalore, INR
-- 108 relevant postings, no pause.
-- Pay: 4 of 108 disclose. Brief says "not enough disclosed pay".
+- 67 relevant postings. No questions; the plan was approved at the second pause.
+- Pay: 2 of 67 disclose. Brief says "not enough disclosed pay".
 - Top skills: Data Analytics 19, ETL 15, Data Modelling 11, SQL 9.
 - Outlook: Competitive.
 
 ### Ambiguous run — Engineer, Texas
 - Paused with 3 questions. Answers: `software engineer`, `Austin`, `mid-level`.
 - 74 relevant postings. Pay disclosed in 100% of postings.
-- Median $159k, p25 $132k, p75 $197k.
-- Top employers: Oracle 13, Amazon 6, Deloitte 6.
+- Median $161k, p25 $126k, p75 $196k.
+- Top employers: Amazon 8, Oracle 8, Deloitte 5.
 
 ### Bugs found by the live runs, now fixed
 - [x] Retired Gemini model names returned 404.

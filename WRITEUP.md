@@ -49,7 +49,7 @@ The model writes words; the code writes numbers. Posting count, median age, top 
 
 1. **Skills count once per posting.** A word repeated five times in one ad counts once, and aliases merge first (Postgres and PostgreSQL are one skill).
 2. **The narrative is checked after it is written.** `_sanitise_narrative` clamps each insight's evidence count to the postings analysed and adds a caveat to any medium or low confidence claim without one.
-3. **Thin pay is not dressed up.** Under 10 disclosed salaries the band becomes "Not enough disclosed pay", whatever the model wrote. In the Bangalore run only 4 of 108 postings gave a figure, so the brief quotes no band instead of a median built from four ads.
+3. **Thin pay is not dressed up.** Under 10 disclosed salaries the band becomes "Not enough disclosed pay", whatever the model wrote. In the Bangalore run only 2 of 67 postings gave a figure, so the brief quotes no band instead of a median built from two ads.
 
 Every fallback goes into the run notes: which batch failed, which model ran, how many postings were dropped, what was assumed.
 
@@ -96,8 +96,8 @@ What is left:
 
 ## What the live runs showed
 
-- **Data Analyst, Bangalore.** 108 relevant postings, no pause. 4 disclosed pay, so no band. Top skills: Data Analytics 19, ETL 15, Data Modelling 11, SQL 9. Outlook: Competitive.
-- **Engineer, Texas.** Paused with three questions; answers were software engineer, Austin, mid-level. 74 postings, full pay disclosure, median $159k, middle 50% $132k–$197k. Top employers: Oracle 13, Amazon 6, Deloitte 6.
+- **Data Analyst, Bangalore.** 67 relevant postings, no questions; the plan was approved at the second pause. 2 disclosed pay, so no band. Top skills: ETL 11, Data Analytics 8, Data Modelling 8, Python 5, SQL 5. Outlook: Hard to fill.
+- **Engineer, Texas.** Paused with three questions; answers were software engineer, Austin, mid-level. The plan was approved at the second pause. 72 postings, 71 disclose pay, median $161k, middle 50% $126k–$196k. Top employers: Amazon 8, Oracle 8, Deloitte 5. Outlook: Competitive.
 
 Both briefs are in `samples/`.
 

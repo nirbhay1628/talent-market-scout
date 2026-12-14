@@ -17,168 +17,168 @@
     "country": "us",
     "days_back": 30,
     "target_postings": 40,
-    "rationale": "These standard job titles capture mid-level software engineering roles effectively within a thirty-day window."
+    "rationale": "Standard software engineer titles and a 30-day window provide a balanced search for mid-level candidates in Austin."
   },
-  "generated_at": "2026-12-13T22:23:10.434726Z",
-  "summary": "We analyzed 74 postings for mid-level software engineers in Austin, where pay was disclosed in all analyzed postings with a median of $159k per year. The market features active hiring led by large technology firms. The median posting age was 1.0 days, indicating a fast-moving hiring environment.",
+  "generated_at": "2026-12-14T18:03:51.139139Z",
+  "summary": "The analysis of the Austin software engineer market is based on 72 postings. Pay is disclosed in 71 of 72 postings, showing a median of $161k per year. The median posting age is 1.0 days, indicating a very recent sample.",
   "demand": {
-    "postings_analysed": 74,
+    "postings_analysed": 72,
     "median_age_days": 1.0,
     "top_employers": [
       {
-        "employer": "Oracle",
-        "count": 13
+        "employer": "Amazon",
+        "count": 8
       },
       {
-        "employer": "Amazon",
-        "count": 6
+        "employer": "Oracle",
+        "count": 8
       },
       {
         "employer": "Deloitte",
-        "count": 6
+        "count": 5
       },
       {
-        "employer": "Cisco",
-        "count": 3
+        "employer": "Actalent",
+        "count": 4
       },
       {
-        "employer": "NVIDIA",
-        "count": 3
+        "employer": "Akamai Technologies, Inc.",
+        "count": 4
       },
       {
         "employer": "AMD",
-        "count": 2
+        "count": 3
       },
       {
-        "employer": "HP",
-        "count": 2
+        "employer": "Charles Schwab",
+        "count": 3
       },
       {
-        "employer": "IBM",
-        "count": 2
+        "employer": "Oracle Corporation",
+        "count": 3
       }
     ]
   },
   "pay": {
     "currency": "USD",
     "period": "year",
-    "median": 158750.0,
-    "p25": 132331.36,
-    "p75": 197474.63,
-    "disclosure_share": 1.0,
-    "disclosed_count": 74,
-    "dropped_count": 0
+    "median": 160700.0,
+    "p25": 126063.04,
+    "p75": 196472.66,
+    "disclosure_share": 0.986,
+    "disclosed_count": 71,
+    "dropped_count": 1
   },
   "top_skills": [
     {
       "skill": "Artificial Intelligence",
-      "count": 13,
-      "share": 0.176
+      "count": 5,
+      "share": 0.069
     },
     {
-      "skill": "LLM",
+      "skill": "Java",
       "count": 5,
-      "share": 0.068
+      "share": 0.069
     },
     {
       "skill": "Oracle",
       "count": 5,
-      "share": 0.068
+      "share": 0.069
     },
     {
       "skill": "OCI",
       "count": 4,
-      "share": 0.054
+      "share": 0.056
     },
     {
-      "skill": "Java",
-      "count": 3,
-      "share": 0.041
+      "skill": "cooling equipment",
+      "count": 4,
+      "share": 0.056
     },
     {
-      "skill": "advanced analytics",
-      "count": 3,
-      "share": 0.041
+      "skill": "networking",
+      "count": 4,
+      "share": 0.056
     },
     {
-      "skill": "software architecture",
-      "count": 3,
-      "share": 0.041
+      "skill": "power",
+      "count": 4,
+      "share": 0.056
     },
     {
-      "skill": "AI-native engineering",
-      "count": 2,
-      "share": 0.027
+      "skill": "storage",
+      "count": 4,
+      "share": 0.056
     },
     {
       "skill": "APIs",
       "count": 2,
-      "share": 0.027
+      "share": 0.028
     },
     {
       "skill": "AWS",
       "count": 2,
-      "share": 0.027
+      "share": 0.028
     },
     {
-      "skill": "C#",
+      "skill": "Anti-Tamper",
       "count": 2,
-      "share": 0.027
+      "share": 0.028
     },
     {
-      "skill": "Data Analytics",
+      "skill": "Appian",
       "count": 2,
-      "share": 0.027
+      "share": 0.028
     }
   ],
   "insights": [
     {
-      "text": "Oracle is the most active employer with 13 job postings in the market.",
+      "text": "Amazon and Oracle are the top employers, each accounting for 8 postings out of the 72 analyzed.",
       "confidence": "Medium",
-      "evidence_count": 13,
-      "caveat": "Sample size is between 10 and 24 postings."
+      "evidence_count": 16,
+      "caveat": "Combined total of two employers falls into the medium confidence band."
     },
     {
-      "text": "Artificial Intelligence is the top requested skill appearing across 13 job postings.",
-      "confidence": "Medium",
-      "evidence_count": 13,
-      "caveat": "Sample size is between 10 and 24 postings."
-    },
-    {
-      "text": "Amazon and Deloitte each account for 6 postings in the dataset.",
-      "confidence": "Low",
-      "evidence_count": 6,
-      "caveat": "Fewer than 10 postings support this finding."
-    },
-    {
-      "text": "LLM and Oracle skills are each required in 5 postings.",
+      "text": "Deloitte represents 5 of the analyzed postings in the market.",
       "confidence": "Low",
       "evidence_count": 5,
+      "caveat": "Fewer than 10 postings for this specific employer."
+    },
+    {
+      "text": "Actalent and Akamai Technologies, Inc. each account for 4 postings in the dataset.",
+      "confidence": "Low",
+      "evidence_count": 8,
       "caveat": "Fewer than 10 postings support this finding."
     },
     {
-      "text": "Pay is disclosed across all 74 postings, providing complete visibility into compensation.",
+      "text": "Artificial Intelligence, Java, and Oracle are among the top skills, each appearing in 5 postings.",
+      "confidence": "Low",
+      "evidence_count": 5,
+      "caveat": "Based on a small subset of the total postings."
+    },
+    {
+      "text": "A total of 26 postings were dropped because their title did not match the role.",
       "confidence": "High",
-      "evidence_count": 74,
+      "evidence_count": 26,
       "caveat": null
     }
   ],
   "recommendations": {
     "job_title": "Software Engineer",
-    "salary_band": "USD 132k-197k",
+    "salary_band": "USD 126k-196k",
     "top_skills": [
       "Artificial Intelligence",
-      "LLM",
+      "Java",
       "Oracle",
       "OCI",
-      "Java",
-      "advanced analytics",
-      "software architecture"
+      "cooling equipment",
+      "networking",
+      "power"
     ]
   },
   "outlook": {
     "outlook": "Competitive",
-    "reason": "With 74 postings and a median posting age of 1.0 days, hiring is fast-paced and competitive across major employers."
+    "reason": "With 72 postings analyzed and a median posting age of 1.0 days, hiring activity is brisk but constrained by a median salary of $161k."
   },
   "run_notes": {
     "questions_asked": [
@@ -191,12 +191,14 @@
       "Austin",
       "mid-level"
     ],
+    "plan_approved": true,
+    "plan_edits": [],
     "postings_fetched": 100,
-    "postings_analysed": 74,
-    "duplicates_removed": 4,
+    "postings_analysed": 72,
+    "duplicates_removed": 2,
     "broaden_attempts": 0,
     "assumptions": [
-      "22 postings were dropped because their title did not match the role."
+      "26 postings were dropped because their title did not match the role."
     ],
     "warnings": []
   }
