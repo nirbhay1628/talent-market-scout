@@ -8,9 +8,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from talent_scout.graph import apply_answers, detect_ambiguity  # noqa: E402
+from talent_scout.graph import (  # noqa: E402
+    apply_answers,
+    apply_plan_edits,
+    build_graph,
+    detect_ambiguity,
+)
 from talent_scout.jobs_api import dedupe  # noqa: E402
-from talent_scout.models import HiringRequest, PostingSkills, RawPosting  # noqa: E402
+from talent_scout.models import HiringRequest, PostingSkills, RawPosting, SearchPlan  # noqa: E402
 from talent_scout.salary import compute_pay_stats, normalise  # noqa: E402
 from talent_scout.skills import merge_skill_counts  # noqa: E402
 
@@ -59,6 +64,49 @@ def test_vague_answer_becomes_assumption_not_crash() -> None:
     updated, assumptions, _ = apply_answers(request, questions, ["not sure", "not sure"])
     assert updated.role == "Engineer"
     assert assumptions
+
+
+def _plan() -> SearchPlan:
+    return SearchPlan(
+        title_variants=["Data Analyst"],
+        location="Bangalore",
+        country="in",
+        days_back=30,
+        target_postings=40,
+    )
+
+
+def test_plan_approval_keeps_the_plan() -> None:
+    plan = _plan()
+    for reply in ({"approve": True}, "", "y", True, None):
+        updated, changes, problems = apply_plan_edits(plan, reply)
+        assert updated == plan
+        assert changes == [] and problems == []
+
+
+def test_plan_edits_change_the_search() -> None:
+    plan = _plan()
+    updated, changes, problems = apply_plan_edits(
+        plan, {"edits": "location=Austin; days_back=90; target_postings=500; titles=Data Analyst, BI Analyst"}
+    )
+    assert updated.location == "Austin"
+    assert updated.country == "us"  # country follows the new location
+    assert updated.days_back == 90
+    assert updated.target_postings <= 200  # clamped to the hard limit
+    assert updated.title_variants == ["Data Analyst", "BI Analyst"]
+    assert len(changes) == 4 and problems == []
+
+
+def test_bad_plan_edit_is_reported_and_ignored() -> None:
+    plan = _plan()
+    updated, changes, problems = apply_plan_edits(plan, "colour=red; days_back=soon")
+    assert updated == plan and changes == []
+    assert len(problems) == 2
+
+
+def test_graph_has_both_pauses() -> None:
+    nodes = set(build_graph().get_graph().nodes)
+    assert {"clarify", "review_plan", "fetch"} <= nodes
 
 
 def test_dedupe_removes_same_posting() -> None:

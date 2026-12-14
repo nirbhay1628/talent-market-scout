@@ -17,11 +17,11 @@ Working core first. Extras only after the core passes both sample runs.
 ```
 start -> intake -> need_clarification? --yes--> clarify (interrupt) --> plan
                                     \--no------------------------------> plan
-plan -> fetch -> check_count --too few, tries < 2--> broaden --> fetch
-                            \--enough or out of tries----------> analyse
+plan -> review_plan (interrupt) -> fetch -> check_count --too few, tries < 2--> broaden --> fetch
+                                                 \--enough or out of tries----------> analyse
 analyse -> write_brief -> END
 ```
-Nodes: `intake`, `clarify`, `plan`, `fetch`, `broaden`, `analyse`, `write_brief`.
+Nodes: `intake`, `clarify`, `plan`, `review_plan`, `fetch`, `broaden`, `analyse`, `write_brief`.
 
 ## State (typed)
 | Field | Type | Purpose |
@@ -44,6 +44,7 @@ Reducers: `raw_postings` and `batches` append, so `Send` batches merge safely.
 - **Retry 2**: widen to 30 days, all seniority levels.
 - **Batch size**: 50 postings per batch (hard limit 200 before batching).
 - **Confidence**: High = 25+ postings and one side of the evidence holds in 70%+ of them; Medium = 10–24 postings or mixed; Low = under 10.
+- **Plan review**: second `interrupt()` after `plan`, with approve or edit; `pause_plan` in the state turns it off.
 - **Outlook**: from posting count vs. total market pull, pay spread, and skill concentration. Rule table in code, reason string in the brief.
 - **Salary**: keep hourly and annual separate, convert hourly to annual with 2080 h, drop other currencies unless convertible, report the count dropped.
 

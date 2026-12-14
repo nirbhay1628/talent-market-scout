@@ -74,7 +74,7 @@ Do not commit the assessment PDF.
 ## 6. Recommended
 - [ ] Minimal web UI that handles the pause
 - [ ] Deployed app with an open link
-- [ ] Second pause: user approves or edits the search plan
+- [x] Second pause: user approves or edits the search plan (`review_plan` node, `--plan-edit`, `--no-plan-review`)
 - [ ] Parallel batch analysis with the `Send` API
 - [x] Fallback model when the LLM output is malformed
 

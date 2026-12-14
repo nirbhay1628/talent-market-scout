@@ -11,9 +11,10 @@ Design write-up, covering architecture, human-in-the-loop, failure modes and wha
 1. **Intake.** Reads the role, location, seniority, work mode and currency.
 2. **Clarify.** If the request is vague ("Engineer", "Texas"), the graph **pauses** and asks up to three questions. Your answers change the request.
 3. **Plan.** The model proposes job title variants, a date window and a target number of postings.
-4. **Fetch.** The model calls an Adzuna search tool. Postings are de-duplicated. If there are fewer than 10, the graph widens the search, at most twice.
-5. **Analyse.** Counts, pay and employers are computed in code. Skills are extracted by the model in batches, once per posting.
-6. **Write.** The model writes the summary, insights, recommendations and one outlook from the computed facts. Then the brief is saved.
+4. **Review the plan.** The graph **pauses again** and shows the plan. Approve it, or edit the titles, location, date window or target.
+5. **Fetch.** The model calls an Adzuna search tool. Postings are de-duplicated. If there are fewer than 10, the graph widens the search, at most twice.
+6. **Analyse.** Counts, pay and employers are computed in code. Skills are extracted by the model in batches, once per posting.
+7. **Write.** The model writes the summary, insights, recommendations and one outlook from the computed facts. Then the brief is saved.
 
 ## Setup
 
@@ -71,7 +72,9 @@ Options:
 | `--thread` | random | Thread id. Use it to resume a paused run. |
 | `--out-dir` | `runs` | Where the brief files go |
 | `--answer` | none | Pre-set answer, repeat once per question |
-| `--non-interactive` | off | Do not ask; send empty answers |
+| `--plan-edit` | none | Edit the plan at the review pause, e.g. `location=Austin`. Repeat for more edits. |
+| `--no-plan-review` | off | Skip the plan pause and fetch straight away |
+| `--non-interactive` | off | Do not ask; approve the plan and send empty answers |
 
 Each run writes `runs/<thread>.json` and `runs/<thread>.md`.
 
@@ -88,12 +91,12 @@ PYTHONPATH=src .venv/Scripts/python.exe tests/test_core.py
 ```
 START -> intake -> (questions?) --yes--> clarify [interrupt] --> plan
                             \--no-------------------------------> plan
-plan -> fetch -> (enough postings?) --no, tries < 2--> broaden --> fetch
-                                 \--yes or out of tries--------> analyse
+plan -> review_plan [interrupt] -> fetch -> (enough postings?) --no, tries < 2--> broaden --> fetch
+                                                     \--yes or out of tries--------> analyse
 analyse -> write_brief -> END
 ```
 
-Seven nodes: `intake`, `clarify`, `plan`, `fetch`, `broaden`, `analyse`, `write_brief`.
+Eight nodes: `intake`, `clarify`, `plan`, `review_plan`, `fetch`, `broaden`, `analyse`, `write_brief`.
 
 Two conditional edges:
 - after `intake`: ask, or go straight to the plan.
@@ -102,6 +105,8 @@ Two conditional edges:
 ### Human in the loop
 
 `clarify` calls `interrupt()` with the questions. The graph stops and the state is saved by a checkpointer. The caller answers with `Command(resume=[...])` on the same thread id, and the node continues from that line. `cli.py` loops until there is no interrupt, so one pause or several both work.
+
+The second pause is `review_plan`. It shows the search plan and waits for an approval or an edit. An edit is text like `location=Austin; days_back=60; target_postings=80`. The code checks the edit against the same limits as the model's plan, ignores unknown fields with a warning, and writes the change into the run notes. Use `--plan-edit` to send edits from the command line, and `--no-plan-review` to skip this pause.
 
 The checkpointer is `MemorySaver`, set up with a `JsonPlusSerializer` that allows this project's Pydantic models.
 
@@ -143,7 +148,7 @@ Postings go to the model in batches. Each batch returns a skill list per posting
 - **The relevant-posting filter is a title word overlap.** It removes off-topic ads, but it can also drop a real posting whose title uses a different word.
 - **"Enough postings" is a heuristic, not a market fact.**
 - **The model's own limits apply.** The free Gemini tier allows few requests per day. The agent retries with backoff and uses a fallback model, but a long day of runs can still hit the cap.
-- **There is no web UI yet.** The agent runs from the command line, which handles the pause. A small Streamlit front end is the next step.
+- **There is no web UI yet.** The agent runs from the command line, which handles both pauses. A small Streamlit front end is the next step.
 - **State is in memory.** A paused run survives inside one Python process, not across restarts.
 - **Adzuna is the only source.** No LinkedIn, Indeed or company career pages.
 

@@ -155,6 +155,8 @@ class OutlookVerdict(BaseModel):
 class RunNotes(BaseModel):
     questions_asked: list[str] = Field(default_factory=list)
     answers_given: list[str] = Field(default_factory=list)
+    plan_approved: bool | None = None
+    plan_edits: list[str] = Field(default_factory=list)
     postings_fetched: int = 0
     postings_analysed: int = 0
     duplicates_removed: int = 0
@@ -162,7 +164,7 @@ class RunNotes(BaseModel):
     assumptions: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
 
-    @field_validator("assumptions", "warnings")
+    @field_validator("assumptions", "warnings", "plan_edits")
     @classmethod
     def _strip(cls, v: list[str]) -> list[str]:
         return [s.strip() for s in v if s and s.strip()]

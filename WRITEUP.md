@@ -15,18 +15,19 @@ A chatbot answers from memory, so the answer looks the same whether the market i
 ```
 START -> intake -> (questions?) --yes--> clarify [interrupt] --> plan
                             \--no-------------------------------> plan
-plan -> fetch -> (enough postings?) --no, tries < 2--> broaden --> fetch
-                                 \--yes or out of tries--------> analyse
+plan -> review_plan [interrupt] -> fetch -> (enough postings?) --no, tries < 2--> broaden --> fetch
+                                                     \--yes or out of tries--------> analyse
 analyse -> write_brief -> END
 ```
 
-A typed `StateGraph` with seven nodes and two conditional edges: one after `intake` (ask, or plan), one after `fetch` (broaden, or analyse). One state object carries the request, the plan, the postings, the statistics and the notes; the posting list and the batch list use additive reducers.
+A typed `StateGraph` with eight nodes and two conditional edges: one after `intake` (ask, or plan), one after `fetch` (broaden, or analyse). One state object carries the request, the plan, the postings, the statistics and the notes; the posting list and the batch list use additive reducers.
 
 | Node | Job |
 |---|---|
 | `intake` | Normalises the request and picks a currency from the place name, so a Bangalore search does not report dollars. |
 | `clarify` | Asks up to three questions, then pauses. |
 | `plan` | Asks the model for title variants, a date window and a target count. |
+| `review_plan` | Second pause: shows the plan and takes an approval or edits. |
 | `fetch` | The model calls `search_jobs`, an Adzuna search wrapped as a LangChain `@tool`. The model picks the words and pages; the code de-duplicates. |
 | `broaden` | Widens the search: more days and one more title, then no location filter. |
 | `analyse` | Computes demand and pay in Python; extracts skills with the model in batches. |
@@ -39,6 +40,8 @@ The model does the work that needs language: the search plan, the tool arguments
 `clarify` calls `interrupt()` with up to three questions. The graph stops, and a `MemorySaver` checkpointer holds the state under the thread id. The caller resumes with `Command(resume=[...])`, and the node continues from that line, not from the start.
 
 This saves cost and keeps the brief honest. A wrong guess wastes model calls and API quota; one short question costs almost nothing. Answers merge by rule: "software engineer" becomes the role, "Austin" the location, "mid-level" the seniority. A vague answer like "any" does not stop the run. It becomes a written assumption, so the reader sees what was guessed. The CLI loops until no interrupt remains, and `--answer` makes a paused run reproducible.
+
+The second pause sits before the search. `review_plan` shows the titles, the location, the date window and the target count, then waits. The user approves, or types an edit such as `location=Austin; days_back=60; target_postings=80`. Edits are checked against the same limits as the model's plan, an unknown field is reported and ignored, and the change is written into the run notes. `--plan-edit` sends edits on the command line, and `--no-plan-review` skips this pause.
 
 ## Keeping the numbers honest
 
@@ -100,8 +103,7 @@ Both briefs are in `samples/`.
 
 ## What's next
 
-1. A small Streamlit page over the same graph, so the questions appear as a form.
-2. A second pause where the user approves or edits the search plan, since the plan is the cheapest place to catch a wrong search.
-3. The `Send` API for parallel batches, to cut the wall time of a 200-posting run.
-4. A `Store` for long-term memory, so a repeated market keeps its history.
-5. A second data source, so a thin Adzuna result can be checked.
+1. A small Streamlit page over the same graph, so the questions and the plan appear as a form.
+2. The `Send` API for parallel batches, to cut the wall time of a 200-posting run.
+3. A `Store` for long-term memory, so a repeated market keeps its history.
+4. A second data source, so a thin Adzuna result can be checked.

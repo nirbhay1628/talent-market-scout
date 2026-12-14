@@ -61,6 +61,7 @@ class ScoutState(TypedDict, total=False):
     questions: list[str]
     answers: list[str]
     search_plan: SearchPlan
+    pause_plan: bool
     broaden_count: int
     postings: Annotated[list[RawPosting], operator.add]
     skill_entries: Annotated[list[PostingSkills], operator.add]
@@ -288,7 +289,115 @@ def plan_node(state: ScoutState) -> dict[str, Any]:
         or (plan.country or get_settings().adzuna_country)
     ).lower()
     plan.target_postings = max(10, min(plan.target_postings, get_settings().max_postings_hard_limit))
-    return {"search_plan": plan, "run_notes": notes, "stage": "fetch"}
+    return {"search_plan": plan, "run_notes": notes, "stage": "review"}
+
+
+# Plan edits the user may type at the second pause: location=Austin; days_back=60
+PLAN_EDIT_KEYS = {
+    "title_variants": "title_variants",
+    "titles": "title_variants",
+    "title": "title_variants",
+    "location": "location",
+    "where": "location",
+    "country": "country",
+    "days_back": "days_back",
+    "days": "days_back",
+    "days_old": "days_back",
+    "target_postings": "target_postings",
+    "target": "target_postings",
+    "count": "target_postings",
+}
+
+APPROVE_WORDS = {"", "approve", "approved", "y", "yes", "ok", "okay", "go", "skip", "looks good"}
+
+
+def _parse_plan_edits(raw: Any) -> dict[str, Any]:
+    """Read edits from a dict or from text like "location=Austin; days_back=60"."""
+    if isinstance(raw, dict):
+        return {str(k).strip().lower(): v for k, v in raw.items()}
+    edits: dict[str, Any] = {}
+    for part in str(raw or "").replace("\n", ";").split(";"):
+        if "=" not in part:
+            continue
+        key, _, value = part.partition("=")
+        edits[key.strip().lower()] = value.strip()
+    return edits
+
+
+def apply_plan_edits(plan: SearchPlan, decision: Any) -> tuple[SearchPlan, list[str], list[str]]:
+    """Apply the user's reply at the plan pause.
+
+    Returns the plan, the list of changes and the list of problems.
+    An approval, or an empty reply, keeps the plan as it is.
+    """
+    if decision is None or decision is True:
+        return plan, [], []
+    if isinstance(decision, str) and decision.strip().lower() in APPROVE_WORDS:
+        return plan, [], []
+    if isinstance(decision, dict):
+        if "edits" in decision:
+            raw = decision["edits"]
+        elif decision.get("approve"):
+            raw = None
+        else:
+            raw = {k: v for k, v in decision.items() if k != "approve"}
+        if not raw:
+            return plan, [], []
+    else:
+        raw = decision
+
+    updated = plan.model_copy(deep=True)
+    changes: list[str] = []
+    problems: list[str] = []
+    settings = get_settings()
+
+    for key, value in _parse_plan_edits(raw).items():
+        field = PLAN_EDIT_KEYS.get(key)
+        if field is None:
+            problems.append(f"Plan edit ignored: unknown field '{key}'.")
+            continue
+        if field == "title_variants":
+            titles = value if isinstance(value, list) else str(value).split(",")
+            titles = [str(t).strip() for t in titles if str(t).strip()][:5]
+            if not titles:
+                problems.append("Plan edit ignored: no job titles were given.")
+                continue
+            changes.append(f"titles {updated.title_variants} -> {titles}")
+            updated.title_variants = titles
+        elif field == "location":
+            text = str(value).strip()
+            if not text:
+                problems.append("Plan edit ignored: the location was empty.")
+                continue
+            changes.append(f"location {updated.location} -> {text}")
+            updated.location = text
+            updated.country = infer_country(text) or updated.country
+        elif field == "country":
+            text = str(value).strip().lower()
+            if not text:
+                problems.append("Plan edit ignored: the country was empty.")
+                continue
+            changes.append(f"country {updated.country} -> {text}")
+            updated.country = text
+        elif field == "days_back":
+            try:
+                days = max(1, min(int(str(value).strip()), 180))
+            except ValueError:
+                problems.append(f"Plan edit ignored: days_back '{value}' is not a number.")
+                continue
+            changes.append(f"days_back {updated.days_back} -> {days}")
+            updated.days_back = days
+        else:  # target_postings
+            try:
+                target = int(str(value).strip())
+            except ValueError:
+                problems.append(f"Plan edit ignored: target_postings '{value}' is not a number.")
+                continue
+            target = max(10, min(target, settings.max_postings_hard_limit))
+            changes.append(f"target_postings {updated.target_postings} -> {target}")
+            updated.target_postings = target
+
+    return updated, changes, problems
 
 
 def _fallback_plan(request: HiringRequest) -> SearchPlan:
@@ -305,6 +414,32 @@ def _fallback_plan(request: HiringRequest) -> SearchPlan:
         target_postings=get_settings().target_postings,
         rationale="Rule-based plan: the model was unavailable.",
     )
+
+
+def review_plan_node(state: ScoutState) -> dict[str, Any]:
+    """Second pause: show the search plan, then take an approval or edits."""
+    plan = state["search_plan"]
+    notes = _notes(state)
+    if not state.get("pause_plan", True):
+        notes.plan_approved = True
+        return {"search_plan": plan, "run_notes": notes, "stage": "fetch"}
+
+    decision = interrupt(
+        {
+            "plan": plan.model_dump(),
+            "note": (
+                "Approve the plan, or edit title_variants, location, country, "
+                "days_back or target_postings."
+            ),
+        }
+    )
+    updated, changes, problems = apply_plan_edits(plan, decision)
+    notes.plan_approved = not changes
+    notes.plan_edits = changes
+    notes.warnings.extend(problems)
+    if changes:
+        notes.assumptions.append("The user edited the search plan: " + "; ".join(changes))
+    return {"search_plan": updated, "run_notes": notes, "stage": "fetch"}
 
 
 def _fetch_prompt(state: ScoutState, round_index: int) -> str:
@@ -852,6 +987,7 @@ def build_graph(checkpointer: MemorySaver | None = None):
     graph.add_node("intake", intake_node)
     graph.add_node("clarify", clarify_node)
     graph.add_node("plan", plan_node)
+    graph.add_node("review_plan", review_plan_node)
     graph.add_node("fetch", fetch_node)
     graph.add_node("broaden", broaden_node)
     graph.add_node("analyse", analyse_node)
@@ -862,7 +998,8 @@ def build_graph(checkpointer: MemorySaver | None = None):
         "intake", route_after_intake, {"clarify": "clarify", "plan": "plan"}
     )
     graph.add_edge("clarify", "plan")
-    graph.add_edge("plan", "fetch")
+    graph.add_edge("plan", "review_plan")
+    graph.add_edge("review_plan", "fetch")
     graph.add_conditional_edges(
         "fetch", route_after_fetch, {"broaden": "broaden", "analyse": "analyse"}
     )
