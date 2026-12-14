@@ -88,7 +88,7 @@ Do not commit the assessment PDF.
 - [x] No secrets in the repo (`.env` is gitignored)
 - [x] `samples/clear_run/` -> brief.json, brief.md (Data Analyst, Bangalore)
 - [x] `samples/ambiguous_run/` -> brief.json, brief.md (questions and answers are in the run notes of the brief)
-- [x] One-page write-up: `WRITEUP.md`, plus `Talent_Market_Scout_Design_Write-Up.docx` and `.pdf`
+- [x] One-page write-up: `WRITEUP.md` and `Talent_Market_Scout_Design_Write-Up.pdf`
 - [ ] Demo walkthrough video, 2–3 min
 - [ ] Submission: repo link + write-up link + walkthrough link
 
