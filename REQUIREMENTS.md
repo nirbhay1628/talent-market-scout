@@ -11,13 +11,13 @@ Do not commit the assessment PDF.
 | Code core (graph, state, tools, brief) | Built. 10 logic checks pass. |
 | Live run against Adzuna + Gemini | **Working.** Two runs done and saved in `samples/`. |
 | Web UI, deploy, parallel batches, memory | Not started. |
-| README, write-up, video | Not started. Samples are done. |
-| Git commits / public repo | Not started. Files are staged, no commit yet. |
+| README, write-up, video | README done. Write-up and video not started. |
+| Git commits / public repo | **Done.** 9 commits, public repo, pushed. |
 
 ## 0. Project shape
 - [x] Python
 - [x] LangGraph + LangChain (no substitutes)
-- [ ] Repo is public on GitHub
+- [x] Repo is public on GitHub: https://github.com/nirbhay1628/talent-market-scout
 - [x] Assessment PDF is excluded (`.gitignore`)
 
 ## 1. Agent flow
@@ -82,8 +82,8 @@ Do not commit the assessment PDF.
 - [ ] LangGraph `Store` long-term memory
 
 ## 8. Deliverables
-- [ ] Meaningful commit messages
-- [ ] `README.md`: what it does, setup, how to run, known limitations
+- [x] Meaningful commit messages
+- [x] `README.md`: what it does, setup, how to run, known limitations
 - [x] `.env.example`
 - [x] No secrets in the repo (`.env` is gitignored)
 - [x] `samples/clear_run/` -> brief.json, brief.md (Data Analyst, Bangalore)
@@ -121,13 +121,11 @@ Do not commit the assessment PDF.
 - [x] Gemini 429 bursts. Now retries with backoff, and `gemini-3.5-flash-lite` is the default.
 
 ## 11. Next actions
-1. Streamlit UI that handles the pause.
-2. `README.md`.
-3. One-page write-up.
-4. Demo video, 2–3 min, unlisted link.
-5. Git commit, push, make the repo public.
-6. Test the broaden path and a niche role on live data.
-7. Note in the README: Adzuna cuts descriptions at 500 characters, so skill counts are low.
+1. One-page write-up.
+2. Demo video, 2–3 min, unlisted link.
+3. Streamlit UI that handles the pause.
+4. Test the broaden path and a niche role on live data.
+5. Note in the README: Adzuna cuts descriptions at 500 characters, so skill counts are low.
 
 ## 12. Score targets
 | Area | Weight |
