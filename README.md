@@ -4,7 +4,7 @@ An agent that answers a hiring question with live market evidence. You give it a
 
 Built with LangGraph and LangChain. Model provider: Google Gemini. Job data: the Adzuna jobs API.
 
-Design write-up: [WRITEUP.md](WRITEUP.md).
+Design write-up, covering architecture, human-in-the-loop, failure modes and what's next: [WRITEUP.md](WRITEUP.md) · [PDF](Talent_Market_Scout_Design_Write-Up.pdf) · [DOCX](Talent_Market_Scout_Design_Write-Up.docx)
 
 ## What it does
 

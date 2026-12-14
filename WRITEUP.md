@@ -1,6 +1,8 @@
-# Talent Market Scout Agent
+# Talent Market Scout Agent — Design Write-up
 
 **Repo:** https://github.com/nirbhay1628/talent-market-scout
+
+Covers architecture, human-in-the-loop, failure modes and what's next.
 
 ## The problem
 
@@ -8,7 +10,7 @@ A recruiter needs four answers for one role in one place: how many employers hir
 
 A chatbot answers from memory, so the answer looks the same whether the market is real or invented, and a vague request like "Engineer, Texas" becomes a confident paragraph instead of a question. This agent asks for the missing detail first, then answers with numbers taken from live job postings. When the evidence is thin, it says so.
 
-## The graph
+## Architecture
 
 ```
 START -> intake -> (questions?) --yes--> clarify [interrupt] --> plan
@@ -18,11 +20,21 @@ plan -> fetch -> (enough postings?) --no, tries < 2--> broaden --> fetch
 analyse -> write_brief -> END
 ```
 
-Seven nodes, two conditional edges, one typed state.
+A typed `StateGraph` with seven nodes and two conditional edges: one after `intake` (ask, or plan), one after `fetch` (broaden, or analyse). One state object carries the request, the plan, the postings, the statistics and the notes; the posting list and the batch list use additive reducers.
 
-`intake` normalises the request and picks a currency from the place name, so a Bangalore search does not report dollars. `plan` asks the model for title variants, a date window and a target count. `fetch` lets the model call `search_jobs`, an Adzuna search wrapped as a LangChain `@tool`: the model picks the words and pages, the code de-duplicates. `broaden` widens the search, first with more days and one more title, then with no location. `analyse` computes demand and pay in Python and extracts skills with the model in batches. `write_brief` returns a Pydantic `MarketBrief`.
+| Node | Job |
+|---|---|
+| `intake` | Normalises the request and picks a currency from the place name, so a Bangalore search does not report dollars. |
+| `clarify` | Asks up to three questions, then pauses. |
+| `plan` | Asks the model for title variants, a date window and a target count. |
+| `fetch` | The model calls `search_jobs`, an Adzuna search wrapped as a LangChain `@tool`. The model picks the words and pages; the code de-duplicates. |
+| `broaden` | Widens the search: more days and one more title, then no location filter. |
+| `analyse` | Computes demand and pay in Python; extracts skills with the model in batches. |
+| `write_brief` | Writes the narrative and returns a Pydantic `MarketBrief`. |
 
-## The pause
+The model does the work that needs language: the search plan, the tool arguments, the skill names and the prose. The code does the arithmetic.
+
+## Human-in-the-loop
 
 `clarify` calls `interrupt()` with up to three questions. The graph stops, and a `MemorySaver` checkpointer holds the state under the thread id. The caller resumes with `Command(resume=[...])`, and the node continues from that line, not from the start.
 
@@ -55,6 +67,30 @@ Every fallback goes into the run notes: which batch failed, which model ran, how
 
 These are heuristics, not market facts. They live in `PLAN.md` and in code, so a reviewer can change one and watch the effect.
 
+## Failure modes
+
+Each failure has a planned response, and the brief reports it:
+
+| What can go wrong | What the agent does |
+|---|---|
+| Vague request or vague answer | Asks up to three questions; vague answers become written assumptions. |
+| Too few postings | Widens the search twice (days and titles, then no location), then reports the thin sample and lowers confidence. |
+| Off-topic ads | Drops ads whose title shares no word with the role, and writes the dropped count into the notes. |
+| Model rate limit or timeout | Retries with backoff, then switches to the fallback model; the notes name the model that ran. |
+| A skill batch fails | Retries the batch, then falls back to a whole-word keyword matcher and says so. |
+| Thin or missing pay | Quotes no band below 10 disclosed salaries and reports the disclosure share. |
+| A careless narrative | `_sanitise_narrative` clamps evidence counts and adds caveats after the model writes. |
+
+What is left:
+
+- **Short descriptions.** Adzuna cuts ad text near 500 characters, so skill counts are lower than full text would give and pay written mid-ad is often lost.
+- **Sparse, uneven pay data.** Disclosure varies by country and employer. The brief reports the share instead of hiding it.
+- **One source.** Adzuna only, so a thin result may mean a thin market or a thin data source, and the agent cannot tell them apart.
+- **Title-word filter.** It also drops real ads whose title uses an unexpected word.
+- **One currency, one period.** Hourly pay converts at 2080 hours a year; cross-currency comparison is out of scope.
+- **Free-tier limits.** Gemini's free tier allows few requests a day, so a long day of runs can still hit the cap.
+- **In-memory state, no web UI.** A paused run lives inside one process, and the agent runs from the terminal.
+
 ## What the live runs showed
 
 - **Data Analyst, Bangalore.** 108 relevant postings, no pause. 4 disclosed pay, so no band. Top skills: Data Analytics 19, ETL 15, Data Modelling 11, SQL 9. Outlook: Competitive.
@@ -62,16 +98,10 @@ These are heuristics, not market facts. They live in `PLAN.md` and in code, so a
 
 Both briefs are in `samples/`.
 
-## Known limitations
+## What's next
 
-- **Short descriptions.** Adzuna cuts ad text near 500 characters, so skill counts are lower than full text would give and pay written mid-ad is often lost.
-- **Sparse, uneven pay data.** Disclosure varies by country and employer. The brief reports the share instead of hiding it.
-- **One source.** Adzuna only, so a thin result may mean a thin market or a thin data source, and the agent cannot tell them apart.
-- **Title-word filter.** Ads whose title shares no word with the role are dropped, which also drops real ads with an unexpected title.
-- **One currency, one period.** Hourly pay converts at 2080 hours a year; cross-currency comparison is out of scope.
-- **Free-tier limits.** Gemini's free tier allows few requests a day. Retries and a fallback model help, but a long day of runs can hit the cap.
-- **In-memory state, no web UI.** A paused run lives inside one process, and the agent runs from the terminal.
-
-## Next steps
-
-A small Streamlit page over the same graph, so the questions appear as a form. Then a second pause to approve the search plan, since the plan is the cheapest place to catch a wrong search. Then the `Send` API for parallel batches, and a `Store` for memory of past searches.
+1. A small Streamlit page over the same graph, so the questions appear as a form.
+2. A second pause where the user approves or edits the search plan, since the plan is the cheapest place to catch a wrong search.
+3. The `Send` API for parallel batches, to cut the wall time of a 200-posting run.
+4. A `Store` for long-term memory, so a repeated market keeps its history.
+5. A second data source, so a thin Adzuna result can be checked.
