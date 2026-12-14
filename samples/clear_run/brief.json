@@ -1,0 +1,195 @@
+{
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "seniority": null,
+    "work_mode": "any",
+    "currency": "INR",
+    "extra_notes": null
+  },
+  "search_plan": {
+    "title_variants": [
+      "Data Analyst",
+      "Business Analyst",
+      "Data Analytics Specialist"
+    ],
+    "location": "Bangalore",
+    "country": "in",
+    "days_back": 30,
+    "target_postings": 40,
+    "rationale": "These common variants cover standard data analyst roles in Bangalore over a standard thirty-day window."
+  },
+  "generated_at": "2026-12-13T22:24:20.907477Z",
+  "summary": "We analyzed 108 job postings for Data Analyst roles in Bangalore to evaluate the current hiring landscape. Pay data is currently too thin to provide a reliable median. Overall, the market is competitive with diverse employer demand.",
+  "demand": {
+    "postings_analysed": 108,
+    "median_age_days": 8.0,
+    "top_employers": [
+      {
+        "employer": "Natwest Group",
+        "count": 6
+      },
+      {
+        "employer": "Amazon",
+        "count": 4
+      },
+      {
+        "employer": "TE Connectivity",
+        "count": 3
+      },
+      {
+        "employer": "BlackRock",
+        "count": 2
+      },
+      {
+        "employer": "Brillio",
+        "count": 2
+      },
+      {
+        "employer": "Cisco",
+        "count": 2
+      },
+      {
+        "employer": "Eurofins GSC IT DC",
+        "count": 2
+      },
+      {
+        "employer": "Euromonitor",
+        "count": 2
+      }
+    ]
+  },
+  "pay": {
+    "currency": "INR",
+    "period": "year",
+    "median": 1550000.0,
+    "p25": 1487500.0,
+    "p75": 1687500.0,
+    "disclosure_share": 0.037,
+    "disclosed_count": 4,
+    "dropped_count": 104
+  },
+  "top_skills": [
+    {
+      "skill": "Data Analytics",
+      "count": 19,
+      "share": 0.176
+    },
+    {
+      "skill": "ETL",
+      "count": 15,
+      "share": 0.139
+    },
+    {
+      "skill": "Data Modelling",
+      "count": 11,
+      "share": 0.102
+    },
+    {
+      "skill": "SQL",
+      "count": 9,
+      "share": 0.083
+    },
+    {
+      "skill": "Business Analyst",
+      "count": 7,
+      "share": 0.065
+    },
+    {
+      "skill": "Data Analyst",
+      "count": 7,
+      "share": 0.065
+    },
+    {
+      "skill": "Reporting",
+      "count": 7,
+      "share": 0.065
+    },
+    {
+      "skill": "Business Intelligence",
+      "count": 6,
+      "share": 0.056
+    },
+    {
+      "skill": "Data Engineer",
+      "count": 6,
+      "share": 0.056
+    },
+    {
+      "skill": "Spark",
+      "count": 6,
+      "share": 0.056
+    },
+    {
+      "skill": "Python",
+      "count": 4,
+      "share": 0.037
+    },
+    {
+      "skill": "Senior Data Engineer",
+      "count": 4,
+      "share": 0.037
+    }
+  ],
+  "insights": [
+    {
+      "text": "Data Analytics is the most demanded skill, appearing in 19 postings.",
+      "confidence": "Medium",
+      "evidence_count": 19,
+      "caveat": "Based on a subset of the total analyzed postings."
+    },
+    {
+      "text": "ETL is a prominent technical requirement, found in 15 postings.",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "caveat": "Sample size falls between 10 and 24 postings."
+    },
+    {
+      "text": "Data Modelling appears as a key requirement in 11 postings.",
+      "confidence": "Medium",
+      "evidence_count": 11,
+      "caveat": "Limited evidence count restricts this to medium confidence."
+    },
+    {
+      "text": "SQL is specifically requested in 9 postings.",
+      "confidence": "Low",
+      "evidence_count": 9,
+      "caveat": "Fewer than 10 postings support this finding, making it directional only."
+    },
+    {
+      "text": "Natwest Group is the top hiring employer with 6 active postings.",
+      "confidence": "Low",
+      "evidence_count": 6,
+      "caveat": "Employer-specific counts are low and may not represent broader hiring trends."
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "Not enough disclosed pay (4 postings)",
+    "top_skills": [
+      "Data Analytics",
+      "ETL",
+      "Data Modelling",
+      "SQL",
+      "Business Analyst",
+      "Data Analyst",
+      "Reporting"
+    ]
+  },
+  "outlook": {
+    "outlook": "Competitive",
+    "reason": "With 108 postings analyzed and sparse salary disclosure across only 4 postings, the market remains competitive and challenging to benchmark."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 150,
+    "postings_analysed": 108,
+    "duplicates_removed": 6,
+    "broaden_attempts": 0,
+    "assumptions": [
+      "36 postings were dropped because their title did not match the role."
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "request": {
+    "role": "software engineer",
+    "location": "Austin",
+    "seniority": "mid-level",
+    "work_mode": "any",
+    "currency": "USD",
+    "extra_notes": null
+  },
+  "search_plan": {
+    "title_variants": [
+      "Software Engineer",
+      "Software Developer",
+      "Mid Level Software Engineer"
+    ],
+    "location": "Austin",
+    "country": "us",
+    "days_back": 30,
+    "target_postings": 40,
+    "rationale": "These standard job titles capture mid-level software engineering roles effectively within a thirty-day window."
+  },
+  "generated_at": "2026-12-13T22:23:10.434726Z",
+  "summary": "We analyzed 74 postings for mid-level software engineers in Austin, where pay was disclosed in all analyzed postings with a median of $159k per year. The market features active hiring led by large technology firms. The median posting age was 1.0 days, indicating a fast-moving hiring environment.",
+  "demand": {
+    "postings_analysed": 74,
+    "median_age_days": 1.0,
+    "top_employers": [
+      {
+        "employer": "Oracle",
+        "count": 13
+      },
+      {
+        "employer": "Amazon",
+        "count": 6
+      },
+      {
+        "employer": "Deloitte",
+        "count": 6
+      },
+      {
+        "employer": "Cisco",
+        "count": 3
+      },
+      {
+        "employer": "NVIDIA",
+        "count": 3
+      },
+      {
+        "employer": "AMD",
+        "count": 2
+      },
+      {
+        "employer": "HP",
+        "count": 2
+      },
+      {
+        "employer": "IBM",
+        "count": 2
+      }
+    ]
+  },
+  "pay": {
+    "currency": "USD",
+    "period": "year",
+    "median": 158750.0,
+    "p25": 132331.36,
+    "p75": 197474.63,
+    "disclosure_share": 1.0,
+    "disclosed_count": 74,
+    "dropped_count": 0
+  },
+  "top_skills": [
+    {
+      "skill": "Artificial Intelligence",
+      "count": 13,
+      "share": 0.176
+    },
+    {
+      "skill": "LLM",
+      "count": 5,
+      "share": 0.068
+    },
+    {
+      "skill": "Oracle",
+      "count": 5,
+      "share": 0.068
+    },
+    {
+      "skill": "OCI",
+      "count": 4,
+      "share": 0.054
+    },
+    {
+      "skill": "Java",
+      "count": 3,
+      "share": 0.041
+    },
+    {
+      "skill": "advanced analytics",
+      "count": 3,
+      "share": 0.041
+    },
+    {
+      "skill": "software architecture",
+      "count": 3,
+      "share": 0.041
+    },
+    {
+      "skill": "AI-native engineering",
+      "count": 2,
+      "share": 0.027
+    },
+    {
+      "skill": "APIs",
+      "count": 2,
+      "share": 0.027
+    },
+    {
+      "skill": "AWS",
+      "count": 2,
+      "share": 0.027
+    },
+    {
+      "skill": "C#",
+      "count": 2,
+      "share": 0.027
+    },
+    {
+      "skill": "Data Analytics",
+      "count": 2,
+      "share": 0.027
+    }
+  ],
+  "insights": [
+    {
+      "text": "Oracle is the most active employer with 13 job postings in the market.",
+      "confidence": "Medium",
+      "evidence_count": 13,
+      "caveat": "Sample size is between 10 and 24 postings."
+    },
+    {
+      "text": "Artificial Intelligence is the top requested skill appearing across 13 job postings.",
+      "confidence": "Medium",
+      "evidence_count": 13,
+      "caveat": "Sample size is between 10 and 24 postings."
+    },
+    {
+      "text": "Amazon and Deloitte each account for 6 postings in the dataset.",
+      "confidence": "Low",
+      "evidence_count": 6,
+      "caveat": "Fewer than 10 postings support this finding."
+    },
+    {
+      "text": "LLM and Oracle skills are each required in 5 postings.",
+      "confidence": "Low",
+      "evidence_count": 5,
+      "caveat": "Fewer than 10 postings support this finding."
+    },
+    {
+      "text": "Pay is disclosed across all 74 postings, providing complete visibility into compensation.",
+      "confidence": "High",
+      "evidence_count": 74,
+      "caveat": null
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": "USD 132k-197k",
+    "top_skills": [
+      "Artificial Intelligence",
+      "LLM",
+      "Oracle",
+      "OCI",
+      "Java",
+      "advanced analytics",
+      "software architecture"
+    ]
+  },
+  "outlook": {
+    "outlook": "Competitive",
+    "reason": "With 74 postings and a median posting age of 1.0 days, hiring is fast-paced and competitive across major employers."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "Which kind of Engineer do you mean (software, civil, mechanical or data engineering)?",
+      "Should I search the whole of Texas, or one city? If one city, which one?",
+      "What seniority should I target: junior, mid-level or senior?"
+    ],
+    "answers_given": [
+      "software engineer",
+      "Austin",
+      "mid-level"
+    ],
+    "postings_fetched": 100,
+    "postings_analysed": 74,
+    "duplicates_removed": 4,
+    "broaden_attempts": 0,
+    "assumptions": [
+      "22 postings were dropped because their title did not match the role."
+    ],
+    "warnings": []
+  }
+}
