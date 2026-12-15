@@ -78,6 +78,16 @@ Options:
 
 Each run writes `runs/<thread>.json` and `runs/<thread>.md`.
 
+### Web UI
+
+A small Streamlit page runs the same graph. It asks the questions as a form, shows the search plan with edit fields, and gives the brief with download buttons.
+
+```bash
+PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
+```
+
+The page opens at http://localhost:8501. Fill the form in the sidebar and press **Start search**. The page keeps the paused run in the browser session. The checkpointer keeps state in memory only, so a paused run does not survive a server restart.
+
 Run the logic checks:
 
 ```bash
@@ -173,6 +183,7 @@ src/talent_scout/
   graph.py       state, all nodes, routing, the pause
   render.py      Markdown output
   cli.py         command-line runner
+app.py               Streamlit web UI over the same graph
 tests/test_core.py   logic checks, no network needed
 ```
 
