@@ -9,6 +9,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
+import pandas as pd
 import streamlit as st
 from langgraph.types import Command
 
@@ -44,6 +45,42 @@ def _remember(result: dict[str, Any]) -> None:
     st.session_state.brief_md = brief.to_markdown()
     notes = result.get("run_notes")
     st.session_state.notes = notes.model_dump() if notes else {}
+    _remember_tables(result)
+
+
+def _remember_tables(result: dict[str, Any]) -> None:
+    """Keep the analysed postings and the summary tables for the page."""
+    postings = result.get("postings") or []
+    skill_entries = result.get("skill_entries") or []
+    skills_by_posting = {
+        getattr(entry, "posting_id", None): getattr(entry, "skills", []) for entry in skill_entries
+    }
+    rows = []
+    for posting in postings:
+        created = getattr(posting, "created", None)
+        rows.append(
+            {
+                "Title": posting.title,
+                "Company": posting.company,
+                "Location": posting.location,
+                "Posted": created.date().isoformat() if created else "",
+                "Age (days)": posting.age_days,
+                "Pay min (as posted)": posting.salary_min,
+                "Pay max (as posted)": posting.salary_max,
+                "Skills": ", ".join(skills_by_posting.get(posting.id, [])),
+                "Link": posting.redirect_url,
+            }
+        )
+    st.session_state.postings = rows
+    st.session_state.top_skills = [
+        {"Skill": s.skill, "Postings": s.count, "Share": f"{s.share:.0%}"}
+        for s in (result.get("top_skills") or [])
+    ]
+    demand = result.get("demand")
+    st.session_state.employers = [
+        {"Employer": e.employer, "Postings": e.count}
+        for e in (getattr(demand, "top_employers", None) or [])
+    ]
 
 
 def _resume(reply: Any) -> None:
@@ -53,7 +90,10 @@ def _resume(reply: Any) -> None:
 
 
 def _reset() -> None:
-    for key in ("thread_id", "pending", "brief_json", "brief_md", "notes", "error"):
+    for key in (
+        "thread_id", "pending", "brief_json", "brief_md", "notes", "error",
+        "postings", "top_skills", "employers",
+    ):
         st.session_state.pop(key, None)
 
 
@@ -149,20 +189,61 @@ def render_plan(payload: dict[str, Any]) -> None:
 def render_brief() -> None:
     st.markdown(st.session_state.brief_md)
     st.divider()
+
+    rows = st.session_state.get("postings") or []
+    st.subheader(f"Postings retrieved and analysed ({len(rows)})")
+    if rows:
+        frame = pd.DataFrame(rows)
+        has_pay = frame["Pay min (as posted)"].notna().any() or frame["Pay max (as posted)"].notna().any()
+        columns = [
+            c for c in frame.columns if has_pay or c not in ("Pay min (as posted)", "Pay max (as posted)")
+        ]
+        st.dataframe(
+            frame[columns],
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Link": st.column_config.LinkColumn("Posting", display_text="Open"),
+            },
+        )
+        if has_pay:
+            st.caption(
+                "Pay columns show the figures as the jobs API posted them, in the request currency. "
+                "Hourly figures are not converted in this table."
+            )
+    else:
+        st.write("No postings were retrieved.")
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Most requested skills**")
+        skills = st.session_state.get("top_skills") or []
+        if skills:
+            st.dataframe(pd.DataFrame(skills), hide_index=True, width="stretch")
+        else:
+            st.write("No skills found.")
+    with right:
+        st.markdown("**Top hiring employers**")
+        employers = st.session_state.get("employers") or []
+        if employers:
+            st.dataframe(pd.DataFrame(employers), hide_index=True, width="stretch")
+        else:
+            st.write("No employers found.")
+    st.divider()
     col1, col2 = st.columns(2)
     col1.download_button(
         "Download JSON",
         data=st.session_state.brief_json,
         file_name=f"{st.session_state.thread_id}.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
     )
     col2.download_button(
         "Download Markdown",
         data=st.session_state.brief_md,
         file_name=f"{st.session_state.thread_id}.md",
         mime="text/markdown",
-        use_container_width=True,
+        width="stretch",
     )
     notes = st.session_state.get("notes") or {}
     if notes:

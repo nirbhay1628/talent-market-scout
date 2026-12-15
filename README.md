@@ -80,7 +80,7 @@ Each run writes `runs/<thread>.json` and `runs/<thread>.md`.
 
 ### Web UI
 
-A small Streamlit page runs the same graph. It asks the questions as a form, shows the search plan with edit fields, and gives the brief with download buttons.
+A small Streamlit page runs the same graph. It asks the questions as a form, shows the search plan with edit fields, and gives the brief. Below the brief it shows the retrieved postings, top skills and top employers as tables, then the JSON and Markdown download buttons.
 
 ```bash
 PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
