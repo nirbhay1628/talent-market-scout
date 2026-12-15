@@ -3,6 +3,7 @@ Joveo_Talent_Agent_Assessment.pdf
 
 # Secrets
 .env
+.streamlit/secrets.toml
 *.env
 !.env.example
 

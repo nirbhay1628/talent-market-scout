@@ -88,6 +88,25 @@ PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
 
 The page opens at http://localhost:8501. Fill the form in the sidebar and press **Start search**. The page keeps the paused run in the browser session. The checkpointer keeps state in memory only, so a paused run does not survive a server restart.
 
+#### Deploy on Streamlit Community Cloud
+
+The local **Deploy** button does not work from a plain git clone. Deploy from the Streamlit website instead:
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Choose **Create app** and pick the repository `nirbhay1628/talent-market-scout`, branch `master`, main file `app.py`.
+3. Open **Advanced settings** and paste the secrets:
+
+   ```toml
+   GOOGLE_API_KEY = "..."
+   ADZUNA_APP_ID = "..."
+   ADZUNA_APP_KEY = "..."
+   ```
+
+   `app.py` copies these secrets into the environment before it loads the config.
+4. Choose a Python version of 3.11 or newer, then press **Deploy**.
+
+The app needs the internet to reach Gemini and Adzuna. The free Streamlit Cloud app is public, so anyone with the link can spend your API quota. Remove the app or rotate the keys after review if that matters.
+
 Run the logic checks:
 
 ```bash
@@ -158,7 +177,6 @@ Postings go to the model in batches. Each batch returns a skill list per posting
 - **The relevant-posting filter is a title word overlap.** It removes off-topic ads, but it can also drop a real posting whose title uses a different word.
 - **"Enough postings" is a heuristic, not a market fact.**
 - **The model's own limits apply.** The free Gemini tier allows few requests per day. The agent retries with backoff and uses a fallback model, but a long day of runs can still hit the cap.
-- **There is no web UI yet.** The agent runs from the command line, which handles both pauses. A small Streamlit front end is the next step.
 - **State is in memory.** A paused run survives inside one Python process, not across restarts.
 - **Adzuna is the only source.** No LinkedIn, Indeed or company career pages.
 

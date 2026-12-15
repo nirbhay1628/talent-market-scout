@@ -6,6 +6,7 @@ Run it with:
 
 from __future__ import annotations
 
+import os
 import uuid
 from typing import Any
 
@@ -13,9 +14,22 @@ import pandas as pd
 import streamlit as st
 from langgraph.types import Command
 
-from talent_scout.config import get_settings
-from talent_scout.graph import build_graph
-from talent_scout.models import HiringRequest
+
+def _load_cloud_secrets() -> None:
+    """On Streamlit Community Cloud, copy the app secrets into the environment."""
+    try:
+        for key, value in st.secrets.items():
+            if isinstance(value, str):
+                os.environ.setdefault(key, value)
+    except Exception:  # noqa: BLE001 - no secrets file locally is normal
+        pass
+
+
+_load_cloud_secrets()
+
+from talent_scout.config import get_settings  # noqa: E402
+from talent_scout.graph import build_graph  # noqa: E402
+from talent_scout.models import HiringRequest  # noqa: E402
 
 
 # Bump this string when the graph or model code changes. A browser session that is still
