@@ -18,10 +18,42 @@ from talent_scout.graph import build_graph
 from talent_scout.models import HiringRequest
 
 
-@st.cache_resource
+# Bump this string when the graph or model code changes. A browser session that is still
+# open from the older code then drops its paused run instead of resuming stale objects.
+APP_BUILD = "2026-12-15a"
+
+STALE_MESSAGE = (
+    "The app was updated while a run was paused, so the saved run no longer fits. "
+    "Press Start search again to run it with the current code."
+)
+
+
+def _failure_message(exc: Exception) -> str:
+    if type(exc).__name__ == "ValidationError":
+        return (
+            "The saved run state does not fit the current code. "
+            "Press Start search again to start a fresh run."
+        )
+    return f"The run failed: {exc}"
+
+
+def _ensure_graph() -> None:
+    """Keep one graph per browser session, and rebuild it when the app code changed."""
+    if st.session_state.get("app_build") != APP_BUILD:
+        had_run = bool(st.session_state.get("thread_id"))
+        st.session_state.clear()
+        st.session_state.app_build = APP_BUILD
+        st.session_state.graph = build_graph()
+        if had_run:
+            st.session_state.error = STALE_MESSAGE
+        return
+    if "graph" not in st.session_state:
+        st.session_state.graph = build_graph()
+
+
 def get_graph():
-    """One compiled graph per server. The memory checkpointer keeps paused runs here."""
-    return build_graph()
+    _ensure_graph()
+    return st.session_state.graph
 
 
 def _config(thread_id: str) -> dict[str, Any]:
@@ -115,7 +147,7 @@ def start_search(role: str, location: str, seniority: str, work_mode: str, curre
             )
         _remember(result)
     except Exception as exc:  # noqa: BLE001 - show the cause to the user
-        st.session_state.error = f"The run failed: {exc}"
+        st.session_state.error = _failure_message(exc)
 
 
 def render_questions(payload: dict[str, Any]) -> None:
@@ -133,7 +165,7 @@ def render_questions(payload: dict[str, Any]) -> None:
             with st.spinner("Updating the request and planning the search..."):
                 _resume(answers)
         except Exception as exc:  # noqa: BLE001
-            st.session_state.error = f"The run failed: {exc}"
+            st.session_state.error = _failure_message(exc)
         st.rerun()
 
 
@@ -182,7 +214,8 @@ def render_plan(payload: dict[str, Any]) -> None:
             with st.spinner("Fetching postings and writing the brief. This can take a minute..."):
                 _resume(reply)
         except Exception as exc:  # noqa: BLE001
-            st.session_state.error = f"The run failed: {exc}"
+            st.session_state.error = _failure_message(exc)
+            st.session_state.pending = None
         st.rerun()
 
 
@@ -253,6 +286,7 @@ def render_brief() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="Talent Market Scout", page_icon=":mag:", layout="centered")
+    _ensure_graph()
     st.title("Talent Market Scout")
     st.caption(
         "Live job postings become a short talent market brief. "
