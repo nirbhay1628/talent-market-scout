@@ -86,7 +86,7 @@ A small Streamlit page runs the same graph. It asks the questions as a form, sho
 PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
 ```
 
-The page opens at http://localhost:8501. Fill the form in the sidebar and press **Start search**. The page keeps the paused run in the browser session. The checkpointer keeps state in memory only, so a paused run does not survive a server restart.
+The page opens at http://localhost:8501. (`PYTHONPATH=src` is not needed for the web page; `app.py` adds `src/` itself. The Streamlit Cloud build needs no path setting for the same reason.) Fill the form in the sidebar and press **Start search**. The page keeps the paused run in the browser session. The checkpointer keeps state in memory only, so a paused run does not survive a server restart.
 
 #### Deploy on Streamlit Community Cloud
 

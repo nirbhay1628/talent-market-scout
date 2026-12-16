@@ -7,12 +7,19 @@ Run it with:
 from __future__ import annotations
 
 import os
+import sys
 import uuid
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
 import streamlit as st
 from langgraph.types import Command
+
+# Streamlit Community Cloud does not set PYTHONPATH, so add src/ here.
+_SRC = Path(__file__).resolve().parent / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
 
 
 def _load_cloud_secrets() -> None:
