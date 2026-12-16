@@ -30,8 +30,9 @@ def _load_cloud_secrets() -> None:
     """
     global SECRET_KEY_NAMES
     names: list[str] = []
-    try:
-        for key, value in st.secrets.items():
+
+    def _walk(items: Any) -> None:
+        for key, value in items:
             # Plain numbers in the secrets box arrive as int or float; keep them as text.
             if isinstance(value, (str, int, float)) and not isinstance(value, bool):
                 text = str(value).strip().strip('"').strip("'")
@@ -39,6 +40,12 @@ def _load_cloud_secrets() -> None:
                     name = str(key).strip().upper()
                     os.environ[name] = text
                     names.append(name)
+            elif hasattr(value, "items"):
+                # Keys inside a [section] table still count.
+                _walk(value.items())
+
+    try:
+        _walk(st.secrets.items())
     except Exception:  # noqa: BLE001 - no secrets file locally is normal
         pass
     if names or "SECRET_KEY_NAMES" not in globals():
