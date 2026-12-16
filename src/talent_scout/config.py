@@ -58,7 +58,8 @@ class Settings:
         if not self.has_jobs_api:
             raise ConfigError(
                 "ADZUNA_APP_ID / ADZUNA_APP_KEY are missing. Get a free key at "
-                "https://developer.adzuna.com/ and add them to .env."
+                "https://developer.adzuna.com/ and add them to .env (or to the app "
+                "Secrets on Streamlit Cloud, then reboot the app)."
             )
 
 

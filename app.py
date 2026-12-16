@@ -26,8 +26,11 @@ def _load_cloud_secrets() -> None:
     """On Streamlit Community Cloud, copy the app secrets into the environment."""
     try:
         for key, value in st.secrets.items():
-            if isinstance(value, str):
-                os.environ.setdefault(key, value)
+            # Plain numbers in the secrets box arrive as int or float; keep them as text.
+            if isinstance(value, (str, int, float)) and not isinstance(value, bool):
+                text = str(value).strip()
+                if text:
+                    os.environ.setdefault(key, text)
     except Exception:  # noqa: BLE001 - no secrets file locally is normal
         pass
 
