@@ -105,7 +105,7 @@ The local **Deploy** button does not work from a plain git clone. Deploy from th
    `app.py` copies these secrets into the environment before it loads the config. Keep the three keys at the top level, with no `[section]` header above them. Quote each value, for example `ADZUNA_APP_ID = "12345678"`.
 4. Choose a Python version of 3.11 or newer, then press **Deploy**.
 
-After you change a secret, open **Manage app** → three-dot menu → **Reboot app**. A running app reads the secrets only at start.
+The app reads the secrets on each page rerun, so a saved change applies on the next action. If the old value stays, open **Manage app** → three-dot menu → **Reboot app**.
 
 The app needs the internet to reach Gemini and Adzuna. The free Streamlit Cloud app is public, so anyone with the link can spend your API quota. Remove the app or rotate the keys after review if that matters.
 

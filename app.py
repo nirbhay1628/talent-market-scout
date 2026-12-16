@@ -23,18 +23,29 @@ if str(_SRC) not in sys.path:
 
 
 def _load_cloud_secrets() -> None:
-    """On Streamlit Community Cloud, copy the app secrets into the environment."""
+    """Copy the app secrets into the environment, so the config can read them.
+
+    This runs on every rerun. A key edited in the cloud dashboard replaces the old
+    value straight away. A local .env is loaded by config.py and left alone.
+    """
+    global SECRET_KEY_NAMES
+    names: list[str] = []
     try:
         for key, value in st.secrets.items():
             # Plain numbers in the secrets box arrive as int or float; keep them as text.
             if isinstance(value, (str, int, float)) and not isinstance(value, bool):
-                text = str(value).strip()
+                text = str(value).strip().strip('"').strip("'")
                 if text:
-                    os.environ.setdefault(key, text)
+                    name = str(key).strip().upper()
+                    os.environ[name] = text
+                    names.append(name)
     except Exception:  # noqa: BLE001 - no secrets file locally is normal
         pass
+    if names or "SECRET_KEY_NAMES" not in globals():
+        SECRET_KEY_NAMES = sorted(set(names))
 
 
+SECRET_KEY_NAMES: list[str] = []
 _load_cloud_secrets()
 
 from talent_scout.config import get_settings  # noqa: E402
@@ -58,7 +69,15 @@ def _failure_message(exc: Exception) -> str:
             "The saved run state does not fit the current code. "
             "Press Start search again to start a fresh run."
         )
-    return f"The run failed: {exc}"
+    message = f"The run failed: {exc}"
+    if "ADZUNA_APP_ID" in str(exc):
+        seen = ", ".join(SECRET_KEY_NAMES) if SECRET_KEY_NAMES else "none"
+        message += (
+            f"\n\nSecret keys that reached the app: {seen}. "
+            "The app reads st.secrets on each rerun, so a saved change needs no reboot. "
+            "Check the key names and that each value sits on its own line."
+        )
+    return message
 
 
 def _ensure_graph() -> None:
@@ -310,6 +329,7 @@ def render_brief() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="Talent Market Scout", page_icon=":mag:", layout="centered")
+    get_settings.cache_clear()
     _ensure_graph()
     st.title("Talent Market Scout")
     st.caption(
