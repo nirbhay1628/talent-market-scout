@@ -92,26 +92,11 @@ PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
 
 The page opens at http://localhost:8501. (`PYTHONPATH=src` is not needed for the web page; `app.py` adds `src/` itself. The Streamlit Cloud build needs no path setting for the same reason.) Fill the form in the sidebar and press **Start search**. The page keeps the paused run in the browser session. The checkpointer keeps state in memory only, so a paused run does not survive a server restart.
 
-#### Deploy on Streamlit Community Cloud
+#### Streamlit Community Cloud
 
-This repo is already deployed at https://nirbhay1628-talent-market-scout-app-c5wnwl.streamlit.app. To deploy a copy, the local **Deploy** button does not work from a plain git clone. Deploy from the Streamlit website instead:
+The app is live at https://nirbhay1628-talent-market-scout-app-c5wnwl.streamlit.app. It is deployed from `nirbhay1628/talent-market-scout`, branch `master`, main file `app.py`.
 
-1. Go to https://share.streamlit.io and sign in with GitHub.
-2. Choose **Create app** and pick the repository `nirbhay1628/talent-market-scout`, branch `master`, main file `app.py`.
-3. Open **Advanced settings** and paste the secrets:
-
-   ```toml
-   GOOGLE_API_KEY = "..."
-   ADZUNA_APP_ID = "..."
-   ADZUNA_APP_KEY = "..."
-   ```
-
-   `app.py` copies these secrets into the environment before it loads the config. Keep the three keys at the top level, with no `[section]` header above them. Quote each value, for example `ADZUNA_APP_ID = "12345678"`.
-4. Choose a Python version of 3.11 or newer, then press **Deploy**.
-
-The app reads the secrets on each page rerun, so a saved change applies on the next action. If the old value stays, open **Manage app** → three-dot menu → **Reboot app**.
-
-The app needs the internet to reach Gemini and Adzuna. Remove the app or rotate the keys after review if the public link is a concern.
+The app needs `GOOGLE_API_KEY`, `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` in its secrets. `app.py` copies them into the environment before it loads the config. To change them, open **Manage app** → **Settings** → **Secrets**, paste the top-level keys, save, then reboot the app.
 
 Run the logic checks:
 
