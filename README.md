@@ -4,6 +4,8 @@ An agent that answers a hiring question with live market evidence. You give it a
 
 Built with LangGraph and LangChain. Model provider: Google Gemini. Job data: the Adzuna jobs API.
 
+**Live web app:** https://nirbhay1628-talent-market-scout-app-c5wnwl.streamlit.app
+
 Design write-up, covering architecture, human-in-the-loop, failure modes and what's next: [WRITEUP.md](WRITEUP.md) · [PDF](Talent_Market_Scout_Design_Write-Up.pdf)
 
 ## What it does
@@ -82,6 +84,8 @@ Each run writes `runs/<thread>.json` and `runs/<thread>.md`.
 
 A small Streamlit page runs the same graph. It asks the questions as a form, shows the search plan with edit fields, and gives the brief. Below the brief it shows the retrieved postings, top skills and top employers as tables, then the JSON and Markdown download buttons.
 
+The deployed app is at https://nirbhay1628-talent-market-scout-app-c5wnwl.streamlit.app. The free Streamlit Cloud app is public, so anyone with the link can spend your API quota.
+
 ```bash
 PYTHONPATH=src .venv/Scripts/python.exe -m streamlit run app.py
 ```
@@ -90,7 +94,7 @@ The page opens at http://localhost:8501. (`PYTHONPATH=src` is not needed for the
 
 #### Deploy on Streamlit Community Cloud
 
-The local **Deploy** button does not work from a plain git clone. Deploy from the Streamlit website instead:
+This repo is already deployed at https://nirbhay1628-talent-market-scout-app-c5wnwl.streamlit.app. To deploy a copy, the local **Deploy** button does not work from a plain git clone. Deploy from the Streamlit website instead:
 
 1. Go to https://share.streamlit.io and sign in with GitHub.
 2. Choose **Create app** and pick the repository `nirbhay1628/talent-market-scout`, branch `master`, main file `app.py`.
@@ -107,7 +111,7 @@ The local **Deploy** button does not work from a plain git clone. Deploy from th
 
 The app reads the secrets on each page rerun, so a saved change applies on the next action. If the old value stays, open **Manage app** → three-dot menu → **Reboot app**.
 
-The app needs the internet to reach Gemini and Adzuna. The free Streamlit Cloud app is public, so anyone with the link can spend your API quota. Remove the app or rotate the keys after review if that matters.
+The app needs the internet to reach Gemini and Adzuna. Remove the app or rotate the keys after review if the public link is a concern.
 
 Run the logic checks:
 
